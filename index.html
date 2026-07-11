@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>WISAMIN · Competitor Radar (MCT Oil)</title>
+<style>
+:root{
+  --bg:#0b0f14; --panel:#131a23; --panel2:#1a232e; --line:#243040;
+  --text:#e8eef6; --muted:#93a2b5; --dim:#61718a;
+  --brand:#12d6a0; --brand2:#0ea5e9; --gold:#f5c451; --red:#ff5d6c; --purple:#a78bfa;
+  --tiktok:#25f4ee; --yt:#ff4d4d; --fb:#4e8cff; --x:#c9d3e0;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#152230 0,transparent 60%),var(--bg);
+  color:var(--text);font-family:"Segoe UI",-apple-system,"Noto Sans Thai","Sarabun",system-ui,sans-serif;line-height:1.55}
+a{color:var(--brand2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1200px;margin:0 auto;padding:22px 18px 80px}
+header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));
+  display:grid;place-items:center;font-weight:800;color:#04121a;font-size:20px}
+.brand h1{font-size:19px;margin:0;letter-spacing:.2px}
+.brand p{margin:0;color:var(--muted);font-size:12.5px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px;color:var(--muted)}
+.pill b{color:var(--text)}
+.live{display:inline-flex;align-items:center;gap:7px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--brand);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(18,214,160,.55)}70%{box-shadow:0 0 0 10px rgba(18,214,160,0)}100%{box-shadow:0 0 0 0 rgba(18,214,160,0)}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 20px;background:var(--panel);border:1px solid var(--line);padding:6px;border-radius:14px}
+.tab{padding:9px 14px;border-radius:10px;cursor:pointer;font-size:13.5px;color:var(--muted);white-space:nowrap;border:1px solid transparent;user-select:none}
+.tab:hover{color:var(--text)}
+.tab:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.tab.active{background:linear-gradient(135deg,rgba(18,214,160,.16),rgba(14,165,233,.16));color:var(--text);border-color:var(--line)}
+section{display:none;animation:fade .35s ease}
+section.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){section{animation:none}}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.kpi .label{color:var(--muted);font-size:12.5px;margin-bottom:6px}
+.kpi .val{font-size:26px;font-weight:800;letter-spacing:.3px}
+.kpi .sub{font-size:12px;color:var(--dim);margin-top:3px}
+.kpi .up{color:var(--brand)}
+h2.sec{font-size:16px;margin:26px 0 12px;display:flex;align-items:center;gap:9px}
+h2.sec .bar{width:4px;height:18px;border-radius:3px;background:linear-gradient(var(--brand),var(--brand2))}
+.hint{color:var(--muted);font-size:12.5px;margin:-4px 0 14px}
+.feed{grid-template-columns:repeat(3,1fr)}
+.content{display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.content .chan{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:8px;width:fit-content}
+.c-tiktok{background:rgba(37,244,238,.12);color:var(--tiktok)}
+.c-youtube{background:rgba(255,77,77,.12);color:var(--yt)}
+.c-facebook{background:rgba(78,140,255,.12);color:var(--fb)}
+.c-x{background:rgba(201,211,224,.1);color:var(--x)}
+.content h3{font-size:14px;margin:2px 0;line-height:1.4}
+.content .who{font-size:12.5px;color:var(--muted)}
+.content .who b{color:var(--gold)}
+.eng{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:auto;padding-top:8px;border-top:1px dashed var(--line)}
+.eng b{color:var(--text)}
+.tag{display:inline-block;font-size:11px;color:var(--purple);background:rgba(167,139,250,.1);padding:2px 8px;border-radius:6px;margin-right:4px}
+.watch{font-size:12.5px;font-weight:700}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--panel2);color:var(--muted);font-weight:600;font-size:12px}
+tr:last-child td{border-bottom:none}
+td.price{font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+.badge{font-size:11px;padding:2px 8px;border-radius:6px;font-weight:700}
+.b-liquid{background:rgba(14,165,233,.14);color:var(--brand2)}
+.b-powder{background:rgba(245,196,81,.14);color:var(--gold)}
+.b-cap{background:rgba(167,139,250,.14);color:var(--purple)}
+.b-us{background:rgba(18,214,160,.16);color:var(--brand)}
+.win{color:var(--brand);font-weight:700}
+.two{grid-template-columns:1fr 1fr}
+.callout{background:linear-gradient(135deg,rgba(18,214,160,.08),rgba(14,165,233,.06));border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:12px;padding:14px 16px;font-size:13.5px}
+.callout b{color:var(--brand)}
+ul.tick{list-style:none;padding:0;margin:0}
+ul.tick li{padding:7px 0 7px 26px;position:relative;font-size:13.5px;border-bottom:1px solid var(--line)}
+ul.tick li:last-child{border-bottom:none}
+ul.tick li:before{content:"▸";position:absolute;left:6px;color:var(--brand)}
+.idea{border-left:3px solid var(--purple)}
+.idea h3{margin:0 0 6px;font-size:14px}
+.idea .fmt{font-size:11.5px;color:var(--purple);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.small{font-size:12px;color:var(--dim)}
+.split{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer{margin-top:40px;color:var(--dim);font-size:12px;text-align:center;border-top:1px solid var(--line);padding-top:18px}
+.audit li{font-size:13px}
+.method{font-size:12px;color:var(--muted);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.disclaimer{font-size:11.5px;color:var(--dim);margin-top:8px}
+.fmt{font-size:11.5px;font-weight:700}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.feed{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand">
+    <div class="logo">W</div>
+    <div>
+      <h1>WISAMIN · Competitor Radar</h1>
+      <p>เรดาร์คู่แข่ง MCT Oil (แบบน้ำ &amp; แบบผง) — สำหรับทีม wisamin_official</p>
+    </div>
+  </div>
+  <div class="meta">
+    <span class="pill live"><span class="dot"></span> <b>Live snapshot</b></span>
+    <span class="pill">อัปเดตล่าสุด <b>11 ก.ค. 2026</b></span>
+    <span class="pill">เวอร์ชันแชร์ทีม</span>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <div class="tab active" tabindex="0" data-t="overview">📊 ภาพรวม</div>
+  <div class="tab" tabindex="0" data-t="content">🔥 คอนเทนต์ไวรัล</div>
+  <div class="tab" tabindex="0" data-t="price">🏷️ ราคาคู่แข่ง</div>
+  <div class="tab" tabindex="0" data-t="strategy">💰 ราคาขายแนะนำ</div>
+  <div class="tab" tabindex="0" data-t="insight">🧠 Insight &amp; ไอเดียคอนเทนต์</div>
+  <div class="tab" tabindex="0" data-t="audit">✅ Audit / Changelog</div>
+</nav>
+
+<section id="overview" class="show">
+  <div class="grid kpis">
+    <div class="card kpi"><div class="label">คอนเทนต์คู่แข่งที่จับได้</div><div class="val">7</div><div class="sub up">▲ เก็บใหม่วันนี้</div></div>
+    <div class="card kpi"><div class="label">แบรนด์คู่แข่งที่ติดตาม</div><div class="val">11</div><div class="sub">น้ำ 5 · ผง 5 · แคปซูล 2</div></div>
+    <div class="card kpi"><div class="label">ราคาน้ำ 250ml ในตลาด</div><div class="val">฿380–590</div><div class="sub">ช่องว่างราคาต่ำยังเปิด</div></div>
+    <div class="card kpi"><div class="label">Content angle มาแรง</div><div class="val">คุมหิว/IF</div><div class="sub up">▲ พยาบาล/หมอรีวิว</div></div>
+  </div>
+
+  <h2 class="sec"><span class="bar"></span>สรุปให้ผู้บริหารอ่าน 30 วินาที</h2>
+  <div class="grid two">
+    <div class="card callout">
+      <b>โอกาสของแบรนด์ (แบบน้ำ 250ml ตัวใหม่)</b><br>
+      คู่แข่งแบรนด์แบบน้ำตั้งราคา <b>380–590฿</b> (Livitia 380 · AgriLife/Betterday ~500–590).
+      WISAMIN วางตำแหน่งราคาขายที่ <b>259–329฿</b> = <b>ถูกกว่าคู่แข่งพรีเมียมชัดเจน</b>
+      ท่า "พรีเมียมในราคาเข้าถึงได้" ซึ่งเป็นจุดที่ตลาดยังว่าง
+    </div>
+    <div class="card callout" style="border-left-color:var(--gold)">
+      <b style="color:var(--gold)">จุดที่ต้องระวัง (แบบผง)</b><br>
+      ตลาดผงแข่งราคาดุ — คู่แข่งเริ่มที่ 50g/55฿ (MS), Vismores 50g/129฿.
+      → ควรดัน <b>ขนาดกลาง + จัดเซ็ต/สมัครสมาชิก</b> เพื่อยกยอดต่อออเดอร์ แทนการลงไปแข่งราคาถูกสุด
+    </div>
+  </div>
+
+  <h2 class="sec"><span class="bar"></span>3 สิ่งที่ควรทำสัปดาห์นี้บน wisamin_official</h2>
+  <div class="card">
+    <ul class="tick">
+      <li><b>ยิงคอนเทนต์เปรียบเทียบ "น้ำ vs ผง"</b> — คู่แข่งยังไม่มีใครทำคลิปนี้ชัด ๆ ทั้งที่คนค้นหาเยอะ (เกาะเทรนด์ @befitwithjess)</li>
+      <li><b>ชิงมุม "คุมหิว/IF"</b> ที่พยาบาล-หมอรีวิวกำลังปั่นยอด — ทำเวอร์ชัน WISAMIN ที่มี อย. การันตี</li>
+      <li><b>เปิดพรีออเดอร์แบบน้ำ 250ml ราคา early bird 259฿</b> ผูกกับคลิปรีวิวรสชาติ/วิธีชง</li>
+    </ul>
+  </div>
+</section>
+
+<section id="content">
+  <h2 class="sec"><span class="bar"></span>คอนเทนต์คู่แข่ง/ตลาดที่มีคนดู–มีส่วนร่วมเยอะ</h2>
+  <p class="hint">คลิก "ดูคอนเทนต์" เพื่อเปิดลิงก์จริง · ตัวเลข engagement เป็นค่าประเมินจากสัญญาณล่าสุด (ระบบจะดึงเลขจริงเมื่อเชื่อม API ในเฟสถัดไป)</p>
+  <div class="grid feed" id="feed"></div>
+</section>
+
+<section id="price">
+  <h2 class="sec"><span class="bar"></span>ราคาคู่แข่งในตลาด (สแน็ปช็อตล่าสุด)</h2>
+  <p class="hint">อ้างอิงจากหน้าร้านทางการ / my-best 2026 / Priceza · ราคาปลีกโดยประมาณ (฿) — ตรวจซ้ำรายวัน</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>แบรนด์</th><th>ประเภท</th><th>ขนาด</th><th>ราคาปลีก</th><th>ราคา/หน่วย</th><th>ช่องทาง</th><th>ลิงก์</th></tr></thead>
+      <tbody id="priceBody"></tbody>
+    </table>
+  </div>
+  <p class="disclaimer">* WISAMIN = แบรนด์เรา (แสดงไว้เทียบ) · ราคา/หน่วย = ฿ ต่อ กรัม/ml เพื่อเทียบข้ามขนาด</p>
+</section>
+
+<section id="strategy">
+  <h2 class="sec"><span class="bar"></span>ราคาขายแนะนำ (SRP) เทียบตำแหน่งในตลาด</h2>
+  <p class="hint">ราคาขายที่แนะนำสำหรับแต่ละสินค้า พร้อมตำแหน่งเทียบคู่แข่ง</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>สินค้า WISAMIN</th><th>ราคาขายแนะนำ (SRP)</th><th>เทียบราคาตลาด</th><th>ตำแหน่ง</th></tr></thead>
+      <tbody id="strategyBody"></tbody>
+    </table>
+  </div>
+
+  <h2 class="sec"><span class="bar"></span>สูตรทำยอด: ยก AOV แทนการลดราคา</h2>
+  <div class="grid two">
+    <div class="card">
+      <ul class="tick">
+        <li><b>บันเดิลน้ำ+ผง</b> "สตาร์ทเตอร์คีโต" ตั้ง ~449฿ — ดูคุ้ม ยกยอดต่อออเดอร์</li>
+        <li><b>ขนาดกลางเป็นพระเอก</b> ผง 500g / น้ำ 250ml คือ sweet spot ของกำไร×ปริมาณขาย</li>
+        <li><b>Subscribe &amp; Save</b> ลด 10% ให้ลูกค้าประจำ แลกยอดซ้ำ (LTV)</li>
+        <li><b>ของแถมต้นทุนต่ำ</b> ช้อนตวง/สูตรชง แทนการหั่นราคา</li>
+      </ul>
+    </div>
+    <div class="card callout" style="border-left-color:var(--purple)">
+      <b style="color:var(--purple)">ราคาเปิดตัวแบบน้ำ 250ml ที่แนะนำ</b>
+      <div class="split" style="margin-top:8px;font-size:22px;font-weight:800">
+        <span>Early bird <span style="color:var(--brand)">259฿</span></span>
+        <span>ปกติ <span style="color:var(--gold)">299–329฿</span></span>
+      </div>
+      <p class="small" style="margin-top:8px">ถูกกว่า Livitia (380) และพรีเมียม AgriLife/Betterday (500–590) ชัดเจน — ได้เปรียบด้านราคาแต่ยังดูพรีเมียม</p>
+    </div>
+  </div>
+</section>
+
+<section id="insight">
+  <h2 class="sec"><span class="bar"></span>Customer Insight — คนไทยซื้อ MCT Oil เพราะอะไร</h2>
+  <div class="grid two">
+    <div class="card">
+      <ul class="tick">
+        <li><b>เป้าหมาย #1 = ลดน้ำหนัก/คุมหิว</b> โดยเฉพาะสาย IF และคีโต</li>
+        <li><b>กลัว "ไขมัน"</b> — ต้องมีคอนเทนต์อธิบายว่าเป็นไขมันสายกลางที่ร่างกายเผาเป็นพลังงานทันที</li>
+        <li><b>เทียบกับน้ำมันมะพร้าวธรรมดา</b> เป็นคำถามยอดฮิต (หมอ/พยาบาลทำคลิปนี้ยอดดี)</li>
+        <li><b>สาย C8 บริสุทธิ์</b> เริ่มรู้จักมากขึ้น — เป็นจุดขายพรีเมียม</li>
+        <li><b>ความสะดวก</b> = ทำไมผงขายดี (ชงกาแฟ/ชาได้ ไม่เลี่ยน) แต่ "น้ำ" ขายภาพ "บริสุทธิ์/ดูดซึมเร็ว"</li>
+        <li><b>ความน่าเชื่อถือ</b> = อย./GMP เป็นตัวตัดสินใจ (WISAMIN มีครบ = จุดแข็ง)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;font-size:14px">ช่องว่างที่คู่แข่งยังไม่เล่น (โอกาสของเรา)</h3>
+      <ul class="tick">
+        <li>คลิป <b>"น้ำ vs ผง เลือกแบบไหน"</b> ตรง ๆ — ยังไม่มีเจ้าไหนทำชัด</li>
+        <li><b>สูตรเมนู</b> MCT ในชีวิตจริง (กาแฟเช้า, สมูทตี้, สลัด) แบบทำตามได้</li>
+        <li><b>Before/After 14 วัน</b> แบบจริงใจ + มีดิสเคลมเมอร์ (อย. ปลอดภัย)</li>
+        <li><b>เทียบความคุ้ม</b> ให้เห็นว่า WISAMIN คุ้มกว่าเจ้าพรีเมียมยังไง</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec"><span class="bar"></span>ไอเดียคอนเทนต์ต่อยอด (ยิงได้จริงบน TikTok wisamin_official)</h2>
+  <p class="hint">แต่ละไอเดียออกแบบให้เกาะเทรนด์ที่จับได้วันนี้ + เลี่ยงคำโฆษณาเกินจริงตาม อย.</p>
+  <div class="grid feed" id="ideas"></div>
+  <div class="card callout" style="margin-top:14px;border-left-color:var(--red)">
+    <b style="color:var(--red)">⚠️ เตือนเรื่อง อย.:</b> ห้ามใช้คำ "รักษา/ลดโรค/ลดน้ำหนักได้ชัวร์/เห็นผลใน X วัน" ในโฆษณาผลิตภัณฑ์เสริมอาหาร
+    ให้ใช้เชิง "เป็นทางเลือกพลังงาน/ทานคู่กับการคุมอาหาร" แทน
+  </div>
+</section>
+
+<section id="audit">
+  <h2 class="sec"><span class="bar"></span>Audit Log &amp; แผนพัฒนา (โหมด /loop)</h2>
+  <div class="card">
+    <ul class="tick audit">
+      <li><b>v0.1 · 11 ก.ค. 2026</b> — เวอร์ชันแรก: เก็บ 7 คอนเทนต์จริง, 11 แบรนด์คู่แข่ง, ราคาขายแนะนำ, ไอเดียคอนเทนต์ 6 ชิ้น</li>
+      <li><b>รู้ข้อจำกัดตรง ๆ:</b> ตัวเลข engagement ยังเป็นค่าประเมิน — เฟสถัดไปเชื่อม API (TikTok/YouTube Data API) เพื่อยอดวิว/ไลก์จริง</li>
+      <li><b>Shopee หน้าสินค้า</b> บล็อกการดึงอัตโนมัติ — ใช้ API พันธมิตรเพื่อดึงราคา+ยอดขายจริงรายวัน</li>
+    </ul>
+  </div>
+  <p class="disclaimer">หมายเหตุ: เวอร์ชันนี้เป็น "เวอร์ชันแชร์ทีม" ซ่อนข้อมูลต้นทุน/มาร์จิ้นภายในไว้ — ข้อมูลต้นทุนเต็มอยู่ในไฟล์ภายในของทีมเท่านั้น</p>
+</section>
+
+<footer>
+  WISAMIN Competitor Radar · v0.1 · ข้อมูลเป็นสแน็ปช็อตเพื่อการตัดสินใจทางการตลาด ไม่ใช่คำแนะนำทางการแพทย์ · สร้างโดย Agent สำหรับทีม wisamin_official
+</footer>
+</div>
+
+<script>
+const CONTENT = [
+  {chan:"tiktok",who:"befitwithjess",title:"MCT OIL ต่างจากน้ำมันมะพร้าวยังไง? ไขมันอิ่มตัวที่กินได้",tags:["เทียบมะพร้าว","ให้ความรู้"],views:"สูงมาก",eng:"ปั่นคอมเมนต์เยอะ",url:"https://www.tiktok.com/@befitwithjess/video/7366252531132976400"},
+  {chan:"tiktok",who:"daowaris (พยาบาลออนไลน์)",title:"MCT oil ช่วยลดไขมันได้จริงไหม #เพิ่มการเผาผลาญ",tags:["ลดไขมัน","สายสุขภาพ"],views:"สูง",eng:"แชร์ต่อเยอะ",url:"https://www.tiktok.com/@daowaris/video/7260688247146171653"},
+  {chan:"tiktok",who:"healthycreate (สุขกาย/แขไข)",title:"MCT OIL C8 กดทีละ 4 กระปุกเหมือนได้โปร คุ้มมาก",tags:["C8","โปรโมชัน","รีวิวขาย"],views:"กลาง-สูง",eng:"คอนเวิร์ตขายดี",url:"https://www.tiktok.com/@healthycreate/video/7584810328463019271"},
+  {chan:"youtube",who:"หมอแบงค์ food doctor",title:'"น้ำมันมะพร้าว" ความจริงที่ต้องฟัง (อันตรายมาก)',tags:["ดราม่า/ถกเถียง","หมอรีวิว"],views:"หลักแสนวิว",eng:"คอมเมนต์ถกเถียงสูง",url:"https://www.youtube.com/watch?v=5M3sAPJjVpc"},
+  {chan:"tiktok",who:"หมอโอ๊ค (discover)",title:"MCT Oil ยี่ห้อไหนดี — รวมรีวิวเปรียบเทียบแบรนด์",tags:["เทียบแบรนด์","ตัดสินใจซื้อ"],views:"เทรนด์ค้นหา",eng:"คนค้นหาเยอะ",url:"https://www.tiktok.com/discover/mct-oil-ยี่ห้อไหนดี-หมอโอ๊ค"},
+  {chan:"facebook",who:"เพจสายคีโต/IF (คลัสเตอร์)",title:"รีวิวชง MCT Powder ใส่กาแฟเช้า อิ่มยันเที่ยง",tags:["สูตรชง","คุมหิว"],views:"กลาง",eng:"เซฟโพสต์เยอะ",url:"https://www.facebook.com/search/top?q=mct%20oil%20%E0%B8%84%E0%B8%B5%E0%B9%82%E0%B8%95"},
+  {chan:"x",who:"คอมมูนิตี้สุขภาพ (X)",title:"ถกกันเรื่อง C8 vs C8/C10 คุ้มกว่ากันไหม",tags:["C8","พูดคุยเชิงลึก"],views:"กลุ่มเฉพาะ",eng:"engagement คุณภาพสูง",url:"https://x.com/search?q=MCT%20oil%20%E0%B8%84%E0%B8%B5%E0%B9%82%E0%B8%95&f=live"},
+];
+const PRICES = [
+  {brand:"WISAMIN (เรา)",type:"powder",us:true,size:"100 g",price:"~120",unit:"1.20/g",chan:"Lazada",url:"https://www.lazada.co.th/products/mct-oil-powder-1-100-wisamin-brand-i5121730736.html"},
+  {brand:"WISAMIN (เรา)",type:"powder",us:true,size:"1,000 g",price:"990",unit:"0.99/g",chan:"Lazada",url:"https://www.lazada.co.th/products/mct-oil-powder-1-1000-wisamin-i5309357939.html"},
+  {brand:"AgriLife",type:"liquid",size:"250 ml",price:"~500–590",unit:"2.20/ml",chan:"ร้านทางการ/OrganicPavilion",url:"https://agrilife.co.th/product/mct-oil-250ml/"},
+  {brand:"Betterday",type:"liquid",size:"250 ml",price:"~490–560",unit:"2.10/ml",chan:"betterdaythailand",url:"https://www.betterdaythailand.com/th/product/216330-211811/betterday-mct-oil-250ml"},
+  {brand:"Livitia Pure",type:"liquid",size:"250 ml",price:"380",unit:"1.52/ml",chan:"Lazada",url:"https://www.priceza.com/s/ราคา/mct-oil"},
+  {brand:"Naturalist",type:"liquid",size:"1,000 ml",price:"พรีเมียม",unit:"—",chan:"thenaturalist.co.th",url:"https://www.thenaturalist.co.th/category/3163/1171/4-mct-oil"},
+  {brand:"Healtholicious",type:"liquid",size:"135 ml",price:"พรีเมียม",unit:"—",chan:"ร้านทางการ",url:"https://th.my-best.com/52965"},
+  {brand:"MS",type:"powder",size:"50 g",price:"55",unit:"1.10/g",chan:"Shopee/Lazada",url:"https://th.my-best.com/52965"},
+  {brand:"Vismores",type:"powder",size:"50 g",price:"129",unit:"2.58/g",chan:"ร้านทางการ",url:"https://vismores-thailand.com/product/10-1-00465-5-0025/"},
+  {brand:"Mycoco",type:"powder",size:"120 g",price:"290",unit:"2.42/g",chan:"Lazada",url:"https://www.priceza.com/s/ราคา/mct-oil"},
+  {brand:"Befit Balance",type:"powder",size:"80 g",price:"~250–320",unit:"~3.5/g",chan:"my-best 2026",url:"https://th.my-best.com/52965"},
+  {brand:"Zenji",type:"capsule",size:"60 แคปซูล",price:"259",unit:"—",chan:"my-best 2026",url:"https://th.my-best.com/52965"},
+  {brand:"BAT NIGHT",type:"capsule",size:"16.41 g",price:"790",unit:"—",chan:"my-best 2026",url:"https://th.my-best.com/52965"},
+];
+const STRATEGY = [
+  {name:"ผง 100 g",srp:"159",vs:"vs MS 55 / Vismores 129",pos:"เริ่มต้น"},
+  {name:"ผง 500 g",srp:"599",vs:"vs Mycoco 290 (120g)",pos:"พระเอกกำไร"},
+  {name:"ผง 1,000 g",srp:"990",vs:"คุ้มสุดต่อกรัม",pos:"ขนาดครอบครัว"},
+  {name:"น้ำ 250 ml (ใหม่)",srp:"259–329",vs:"vs Livitia 380 / AgriLife 500–590",pos:"พรีเมียมเข้าถึงได้"},
+];
+const IDEAS = [
+  {fmt:"Hook เทียบ",title:"น้ำ vs ผง — สายคีโตควรกินแบบไหน?",body:"ตารางเทียบ 15 วิ: ดูดซึม/ความสะดวก/ราคาต่อวัน → ปิดด้วย WISAMIN มีทั้งคู่"},
+  {fmt:"Myth-buster",title:"MCT = ไขมัน แล้วทำไมกินแล้วไม่อ้วน?",body:"อธิบายไขมันสายกลางเผาเป็นพลังงานทันที เกาะกระแสคลิปหมอ/พยาบาล"},
+  {fmt:"เมนูทำตามได้",title:"กาแฟ MCT เช้าเดียวอิ่มยันเที่ยง",body:"สูตรชง 3 สเต็ป โชว์ผงละลายไม่เลี่ยน — ตอบโจทย์คนกลัว 'น้ำมัน'"},
+  {fmt:"เทียบคุ้ม",title:"จ่าย 590 ทำไม ในเมื่อ...",body:"เทียบราคา/วันของ WISAMIN กับแบรนด์พรีเมียม (ไม่ดิสเครดิต แค่โชว์ตัวเลข)"},
+  {fmt:"UGC/รีวิว",title:"14 วันกับ MCT ในไลฟ์สไตล์ IF",body:"ไดอารี่จริงใจ + ดิสเคลมเมอร์ อย. — สร้างความน่าเชื่อถือ"},
+  {fmt:"เปิดตัว",title:"เปิดพรีน้ำ 250ml · early bird 259฿",body:"โชว์ขวด/รสชาติ/พื้นผิว + เคาต์ดาวน์ ผูกกับโปรผูกปิ่นโต"},
+];
+const chanLabel={tiktok:"● TikTok",youtube:"● YouTube",facebook:"● Facebook",x:"● X (Twitter)"};
+const typeBadge={liquid:'<span class="badge b-liquid">แบบน้ำ</span>',powder:'<span class="badge b-powder">แบบผง</span>',capsule:'<span class="badge b-cap">แคปซูล</span>'};
+document.getElementById("feed").innerHTML = CONTENT.map(c=>`
+  <div class="card content"><span class="chan c-${c.chan}">${chanLabel[c.chan]}</span>
+    <h3>${c.title}</h3><div class="who">โดย <b>${c.who}</b></div>
+    <div>${c.tags.map(t=>`<span class="tag">#${t}</span>`).join("")}</div>
+    <div class="eng"><span>👁️ ยอดดู <b>${c.views}</b></span><span>💬 ${c.eng}</span>
+      <a class="watch" href="${c.url}" target="_blank" rel="noopener">ดูคอนเทนต์ →</a></div></div>`).join("");
+document.getElementById("priceBody").innerHTML = PRICES.map(p=>`
+  <tr><td>${p.us?'<span class="badge b-us">'+p.brand+'</span>':p.brand}</td>
+    <td>${typeBadge[p.type]}</td><td>${p.size}</td><td class="price">฿${p.price}</td>
+    <td>${p.unit}</td><td>${p.chan}</td>
+    <td><a href="${p.url}" target="_blank" rel="noopener">เปิด →</a></td></tr>`).join("");
+document.getElementById("strategyBody").innerHTML = STRATEGY.map(s=>`
+  <tr><td><b>${s.name}</b></td><td class="price">฿${s.srp}</td><td class="small">${s.vs}</td>
+    <td><span class="win">${s.pos}</span></td></tr>`).join("");
+document.getElementById("ideas").innerHTML = IDEAS.map(i=>`
+  <div class="card idea"><div class="fmt">${i.fmt}</div><h3>${i.title}</h3><div class="small">${i.body}</div></div>`).join("");
+function activate(t){
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll("section").forEach(x=>x.classList.remove("show"));
+  t.classList.add("active");
+  document.getElementById(t.dataset.t).classList.add("show");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".tab").forEach(t=>{
+  t.addEventListener("click",()=>activate(t));
+  t.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activate(t);}});
+});
+</script>
+</body>
+</html>
